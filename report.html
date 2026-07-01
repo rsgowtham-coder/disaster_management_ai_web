@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Emergency</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+header{
+    background:#0f172a;
+    color:white;
+    padding:18px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+h2{
+    margin-bottom:20px;
+    color:#0f172a;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+textarea{
+    resize:vertical;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+}
+
+button{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    font-size:17px;
+    cursor:pointer;
+}
+
+.submit{
+    background:#ef4444;
+    color:white;
+}
+
+.submit:hover{
+    background:#dc2626;
+}
+
+.location{
+    background:#2563eb;
+    color:white;
+}
+
+.location:hover{
+    background:#1d4ed8;
+}
+
+.preview{
+    margin-top:15px;
+    text-align:center;
+}
+
+.preview img{
+    max-width:100%;
+    max-height:250px;
+    border-radius:10px;
+    display:none;
+}
+
+.success{
+    display:none;
+    margin-top:20px;
+    background:#dcfce7;
+    color:#166534;
+    padding:15px;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚨 AI Disaster Relief Coordination System</h1>
+</header>
+
+<div class="container">
+
+<h2>Emergency Report Form</h2>
+
+<form id="reportForm">
+
+<label>Full Name</label>
+<input type="text" id="name" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone" required>
+
+<label>Current Location</label>
+<input type="text" id="location" placeholder="Latitude, Longitude">
+
+<button type="button" class="location" onclick="getLocation()">
+📍 Use My Current Location
+</button>
+
+<label>Emergency Type</label>
+
+<select id="type">
+
+<option>Flood</option>
+<option>Earthquake</option>
+<option>Fire</option>
+<option>Landslide</option>
+<option>Cyclone</option>
+<option>Medical Emergency</option>
+<option>Other</option>
+
+</select>
+
+<label>Emergency Level</label>
+
+<select id="level">
+
+<option>Critical</option>
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+
+</select>
+
+<label>Number of People Affected</label>
+
+<input type="number" id="people" min="1">
+
+<label>Describe the Situation</label>
+
+<textarea
+rows="6"
+id="message"
+placeholder="Example: Five people are trapped on the roof. Water level is rising rapidly."
+required></textarea>
+
+<label>Upload Image</label>
+
+<input
+type="file"
+accept="image/*"
+onchange="previewImage(event)">
+
+<div class="preview">
+<img id="preview">
+</div>
+
+<div class="buttons">
+
+<button class="submit" type="submit">
+🚨 Submit SOS
+</button>
+
+</div>
+
+<div class="success" id="success">
+✅ Emergency report submitted successfully! Rescue team has been notified.
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+function previewImage(event){
+
+const img=document.getElementById("preview");
+
+img.src=URL.createObjectURL(event.target.files[0]);
+
+img.style.display="block";
+
+}
+
+function getLocation(){
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+document.getElementById("location").value=
+
+position.coords.latitude+
+", "+
+position.coords.longitude;
+
+});
+
+}else{
+
+alert("Geolocation not supported.");
+
+}
+
+}
+
+document.getElementById("reportForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const data={
+
+name:document.getElementById("name").value,
+
+phone:document.getElementById("phone").value,
+
+location:document.getElementById("location").value,
+
+type:document.getElementById("type").value,
+
+level:document.getElementById("level").value,
+
+people:document.getElementById("people").value,
+
+message:document.getElementById("message").value
+
+};
+
+console.log(data);
+
+document.getElementById("success").style.display="block";
+
+this.reset();
+
+document.getElementById("preview").style.display="none";
+
+});
+
+</script>
+
+</body>
+</html>

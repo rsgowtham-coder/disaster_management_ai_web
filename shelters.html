@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disaster Relief - Shelters</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+header{
+background:#0f172a;
+color:white;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header a{
+color:white;
+text-decoration:none;
+background:#2563eb;
+padding:10px 16px;
+border-radius:6px;
+}
+
+.container{
+width:95%;
+max-width:1200px;
+margin:30px auto;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+padding:20px;
+box-shadow:0 4px 12px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h2{
+color:#0f172a;
+margin-bottom:10px;
+}
+
+.info{
+margin:8px 0;
+font-size:15px;
+}
+
+.status{
+display:inline-block;
+padding:6px 12px;
+border-radius:20px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.available{
+background:#dcfce7;
+color:#166534;
+}
+
+.full{
+background:#fee2e2;
+color:#991b1b;
+}
+
+.medium{
+background:#fef3c7;
+color:#92400e;
+}
+
+button{
+margin-top:18px;
+width:100%;
+padding:12px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.search{
+margin-bottom:25px;
+}
+
+.search input{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🏠 Disaster Relief Shelters</h1>
+
+<a href="dashboard.html">← Dashboard</a>
+
+</header>
+
+<div class="container">
+
+<div class="search">
+
+<input
+type="text"
+id="search"
+placeholder="Search shelter by name or location..."
+onkeyup="searchShelter()">
+
+</div>
+
+<div class="cards" id="cards">
+
+<div class="card">
+
+<h2>Government School Shelter</h2>
+
+<p class="info"><strong>Location:</strong> Flood Zone A</p>
+
+<p class="info"><strong>Capacity:</strong> 250 People</p>
+
+<p class="info"><strong>Occupied:</strong> 180</p>
+
+<span class="status available">Available</span>
+
+<button>View Details</button>
+
+</div>
+
+<div class="card">
+
+<h2>Community Hall</h2>
+
+<p class="info"><strong>Location:</strong> River Side</p>
+
+<p class="info"><strong>Capacity:</strong> 150 People</p>
+
+<p class="info"><strong>Occupied:</strong> 150</p>
+
+<span class="status full">Full</span>
+
+<button>View Details</button>
+
+</div>
+
+<div class="card">
+
+<h2>Sports Complex</h2>
+
+<p class="info"><strong>Location:</strong> City Center</p>
+
+<p class="info"><strong>Capacity:</strong> 500 People</p>
+
+<p class="info"><strong>Occupied:</strong> 320</p>
+
+<span class="status medium">Limited Space</span>
+
+<button>View Details</button>
+
+</div>
+
+<div class="card">
+
+<h2>College Campus</h2>
+
+<p class="info"><strong>Location:</strong> East District</p>
+
+<p class="info"><strong>Capacity:</strong> 400 People</p>
+
+<p class="info"><strong>Occupied:</strong> 140</p>
+
+<span class="status available">Available</span>
+
+<button>View Details</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function searchShelter(){
+
+let input=document.getElementById("search").value.toLowerCase();
+
+let cards=document.getElementsByClassName("card");
+
+for(let i=0;i<cards.length;i++){
+
+let text=cards[i].innerText.toLowerCase();
+
+if(text.includes(input))
+cards[i].style.display="block";
+else
+cards[i].style.display="none";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
