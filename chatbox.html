@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Disaster Assistant</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#e2e8f0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.chat{
+
+width:420px;
+height:650px;
+background:white;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+display:flex;
+flex-direction:column;
+
+}
+
+.header{
+
+background:#0f172a;
+color:white;
+padding:20px;
+text-align:center;
+font-size:22px;
+
+}
+
+.messages{
+
+flex:1;
+padding:20px;
+overflow-y:auto;
+
+}
+
+.bot{
+
+background:#dbeafe;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+
+}
+
+.user{
+
+background:#dcfce7;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+text-align:right;
+
+}
+
+.input{
+
+display:flex;
+padding:15px;
+border-top:1px solid #ddd;
+
+}
+
+input{
+
+flex:1;
+padding:12px;
+
+}
+
+button{
+
+padding:12px 20px;
+background:#2563eb;
+color:white;
+border:none;
+cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="chat">
+
+<div class="header">
+
+🤖 AI Disaster Assistant
+
+</div>
+
+<div class="messages" id="messages">
+
+<div class="bot">
+
+Hello! How can I help you today?
+
+</div>
+
+</div>
+
+<div class="input">
+
+<input
+type="text"
+id="text"
+placeholder="Ask something...">
+
+<button onclick="sendMessage()">
+
+Send
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+let input=document.getElementById("text");
+
+let msg=input.value.trim();
+
+if(msg=="") return;
+
+let messages=document.getElementById("messages");
+
+messages.innerHTML+=
+
+"<div class='user'>"+msg+"</div>";
+
+let reply="";
+
+msg=msg.toLowerCase();
+
+if(msg.includes("shelter"))
+
+reply="Nearest shelter is Government School Shelter (2.5 km).";
+
+else if(msg.includes("food"))
+
+reply="Food distribution starts at 2 PM.";
+
+else if(msg.includes("water"))
+
+reply="Clean drinking water is available at Shelter 3.";
+
+else if(msg.includes("ambulance"))
+
+reply="Nearest ambulance is 1.8 km away.";
+
+else if(msg.includes("help"))
+
+reply="Call Disaster Helpline: 112";
+
+else
+
+reply="Your request has been recorded. Rescue teams are monitoring the situation.";
+
+messages.innerHTML+=
+
+"<div class='bot'>"+reply+"</div>";
+
+messages.scrollTop=messages.scrollHeight;
+
+input.value="";
+
+}
+
+</script>
+
+</body>
+</html>
